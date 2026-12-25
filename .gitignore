@@ -1,0 +1,10 @@
+# Rust build artifacts
+/target
+
+# Investigation data (local graphs — may contain sensitive findings)
+/data
+*.json.tmp
+
+# Editor / OS
+.DS_Store
+*.swp

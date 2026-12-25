@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skein</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/vendor/cytoscape.min.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <span class="name">Skein</span>
+      <span class="tagline">OSINT link analysis</span>
+    </div>
+
+    <form id="seed-form" autocomplete="off">
+      <select id="seed-kind" title="Entity type"></select>
+      <input id="seed-value" type="text" placeholder="e.g. example.com" spellcheck="false" />
+      <button type="submit" class="btn primary">Add entity</button>
+    </form>
+
+    <div class="actions">
+      <button id="btn-fit" class="btn" title="Fit graph to view">Fit</button>
+      <button id="btn-relayout" class="btn" title="Re-run layout">Re-layout</button>
+      <button id="btn-settings" class="btn" title="API key settings">⚙ Settings</button>
+      <button id="btn-clear" class="btn danger" title="Delete the whole graph">Clear</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="cy"></div>
+
+    <aside id="panel" class="empty">
+      <div id="panel-empty" class="panel-empty">
+        <h2>No selection</h2>
+        <p>Add an entity above (a domain is a good start), then click a node to
+           run transforms and expand the investigation.</p>
+        <div id="legend" class="legend"></div>
+      </div>
+
+      <div id="panel-detail" hidden>
+        <div class="detail-head">
+          <span id="detail-kind" class="kind-chip"></span>
+          <button id="btn-delete" class="btn danger small" title="Remove this node">Delete</button>
+        </div>
+        <h2 id="detail-label"></h2>
+        <div id="detail-value" class="mono"></div>
+        <div id="detail-open"></div>
+
+        <section class="transforms">
+          <div class="section-head">
+            <h3>Transforms</h3>
+            <button id="btn-run-all" class="btn small">Run all</button>
+          </div>
+          <div id="transform-list"></div>
+        </section>
+
+        <section class="props">
+          <h3>Properties</h3>
+          <div id="detail-props"></div>
+        </section>
+
+        <section class="neighbors">
+          <h3>Connections</h3>
+          <div id="detail-neighbors"></div>
+        </section>
+
+        <section class="link-add">
+          <h3>Add connected node</h3>
+          <form id="link-form" autocomplete="off">
+            <select id="link-kind" title="Node type"></select>
+            <input id="link-value" type="text" placeholder="value, e.g. +1 415 555 2671" spellcheck="false" />
+            <input id="link-label" type="text" placeholder="link label, e.g. phone" spellcheck="false" />
+            <button type="submit" class="btn primary small">Link</button>
+          </form>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <div id="settings-modal" class="modal" hidden>
+    <div class="modal-backdrop" id="settings-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>API keys</h2>
+        <button id="settings-close" class="btn small" title="Close">✕</button>
+      </div>
+      <p class="muted">
+        Keys are stored locally on this machine (in your data folder) and enable the
+        optional sources. Leave a field blank and save to remove a key.
+      </p>
+      <div id="settings-keys"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="status" class="status">Loading…</div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
