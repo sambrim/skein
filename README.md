@@ -11,9 +11,6 @@ Skein doesn't just list facts. It connects them: every lookup feeds the same
 graph, and findings that share a node (a reused IP, a common nameserver, the same
 registrant org) line up visually so the connections become obvious.
 
-> ⚠️ **Working name.** "Skein" is a placeholder — rename freely (see
-> [Renaming](#renaming-the-project)).
-
 > 🤖 **Built with AI.** Skein was developed with the help of AI coding assistance
 > (Anthropic's Claude). Review the code before relying on it for anything important.
 
@@ -207,12 +204,6 @@ respect each source's terms of service and rate limits, and applicable privacy
 and computer-misuse laws. Intended for authorized security research, threat
 intelligence, DFIR, fraud and due-diligence investigations, attack-surface
 discovery, and similar legitimate work. You are responsible for how you use it.
-
-## Renaming the project
-
-"Skein" lives in only a few places: the crate `name` in `Cargo.toml`, the
-`<title>` and header in `web/index.html`, and the `SKEIN_*` env-var prefix. A
-find-and-replace is enough.
 
 ## License
 
